@@ -1,7 +1,7 @@
-// hardlystandard-web Worker. Cloudflare Workers Builds deploys this on every push to main
-// (build: python3 src/build.py, deploy: npx wrangler deploy).
-// Serves on workers.dev until hardlystandard.com is moved over to it. Inquiries relay to the
-// hardlystandard-site Worker (which holds the Resend secret) through the INQUIRY_RELAY binding.
+// hardlystandard-web Worker: serves hardlystandard.com. Cloudflare Workers Builds deploys this
+// on every push to main (build: python3 src/build.py, deploy: npx wrangler deploy).
+// Inquiries relay to the hardlystandard-site Worker (which holds the Resend secret) through
+// the INQUIRY_RELAY binding. The workers.dev address stays on as a noindexed preview.
 {
   "name": "hardlystandard-web",
   "account_id": "022f5639a94487507c86015e029149ba",
@@ -21,5 +21,8 @@
   "vars": {
     "INQUIRY_EMAIL_FROM": "Hardly Standard <hello@hardlystandard.com>"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "hardlystandard.com", "zone_id": "114d97346850345d4fa832bb31027037", "custom_domain": true }
+  ]
 }

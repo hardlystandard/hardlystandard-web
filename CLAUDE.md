@@ -24,9 +24,10 @@ This repo replaces `hardlystandard/hardlystandard-site` (the earlier quote-to-or
 `/`, `/build`, `/apps`, `/apps/endpaper`, `/apps/awayfold`, `/apps/summers-end`, `/small-builds`, `/approach`, `/software-maintenance`, `/start`, `/accessibility`, `/privacy` (plus `/sent`, 404). Summer's End is an unreleased game; its page is written from the game repo's own docs (`~/Documents/Summer's End/game`: README, STATUS, DECISIONS), so check facts there, keep the status "in development" until it ships, and don't give away the story. Its screenshots come from that repo's `tests/evidence`. App Store links go in a product's `app_store` field. A product can set `os`, `image_size`, and `card` (the 4:3 image for `/apps` and the home tile).
 
 ## Deploys
-- Worker `hardlystandard-web` (`wrangler.jsonc`). Intended: Cloudflare Workers Builds on push to `main` (build `python3 src/build.py`, deploy `npx wrangler deploy`).
+- Worker `hardlystandard-web` (`wrangler.jsonc`). Cloudflare Workers Builds deploys it on every push to `main` (build `python3 src/build.py`, deploy `npx wrangler deploy`).
 - It has no Resend key; inquiries relay through the `INQUIRY_RELAY` service binding to the `hardlystandard-site` Worker, which sends them. Don't delete that Worker while this relay exists.
-- Serves on workers.dev until the owner approves moving hardlystandard.com to it. The cutover is adding the custom domain to this Worker (wrangler `routes` with `custom_domain: true`) and removing it from `hardlystandard-site`.
+- Serves hardlystandard.com (custom domain in `wrangler.jsonc` `routes`, moved here 2026-12-05) and `hardlystandard-web.hardly-standard-site.workers.dev` as a noindexed preview (the noindex for static pages comes from `public/_headers`, since assets are served without running the Worker).
+- The old repo's `wrangler.jsonc` still lists hardlystandard.com, so a push to `hardlystandard-site` `main` would take the domain back. To roll back on purpose, remove `routes` here and redeploy the old Worker.
 - Cloud sessions can't run `wrangler deploy` (the proxy overwrites the assets-upload JWT). Push to `main` and check builds with the Cloudflare connector.
 
 ## Built in (don't redo)
