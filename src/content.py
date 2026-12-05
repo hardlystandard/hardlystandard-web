@@ -150,7 +150,7 @@ DEMOS = [
     {
         "key": "story", "name": "One idea, start to finish", "path": "/", "anchor": "build-story",
         "summary": "Follows one app idea through talking it through, sketching, a first version, real use, launch, and keeping it current",
-        "about": "This scroll-driven walkthrough follows one idea, an app for a pickup soccer league, through six steps. Talk it through captures the rules first, such as twelve players in one group chat and field costs split between whoever actually plays. Sketch agrees on four screens before anything is built. First version puts a working schedule in people's hands. Use it for real turns feedback into changes, like a Friday reminder for anyone still marked as maybe. Launch ships the app with an invite for every player. Keep it current covers what happens after launch, from a new season at a new field to testing each phone update, under a software maintenance plan or with a clean handoff.",
+        "about": "This scroll-driven walkthrough follows one idea, an app for a pickup soccer league, through six steps. Talk it through captures the rules first, such as twelve players in one group chat and field costs split between whoever actually plays. Sketch agrees on four screens before anything is built. First version puts a working schedule in people's hands. Use it for real turns feedback into changes, like a Friday reminder for anyone still marked as maybe. Launch ships the app with an invite for every player. Keep it current covers what happens after launch, from a new season at a new field to testing each phone update, with software maintenance or a clean handoff.",
     },
     {
         "key": "endpaper", "name": "Endpaper sample household", "path": "/apps/endpaper", "anchor": "demo",

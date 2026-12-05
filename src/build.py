@@ -425,7 +425,7 @@ def home():
     <h2 id="side-title">Built around how you actually do it</h2>
     <div class="body">
       <p>Most software asks you to work the way it was designed. We start from how you already do the thing, including the exceptions, and build software that fits it, whether that's an app for your phone, a tool with rules of its own, or a connection between services you already use.</p>
-      <p>Every project starts with a conversation and is sized to the idea, and we don't publish prices because scope drives cost. What we build runs on accounts you own. Once it ships, we can keep it updated and fixed for a monthly fee under a software maintenance plan, or hand it off with everything you need to look after it yourself.</p>
+      <p>Every project starts with a conversation and is sized to the idea, and we don't publish prices because scope drives cost. What we build runs on accounts you own. Once it ships, we can keep it updated and fixed for a monthly fee, or hand it off with everything you need to look after it yourself.</p>
       <p><a href="/approach">How we work, including the technical details</a><br><a href="/software-maintenance">Software maintenance</a></p>
     </div>
   </div>
@@ -532,7 +532,7 @@ def small_builds():
     </div>
     <div class="band">
       <h2>After it ships</h2>
-      <div class="body"><p>A small build runs on accounts you own from the start. Once it's handed off, you can look after it yourself with the documentation and 90 days of bug-fix coverage, or have us keep it updated and fixed under a software maintenance plan. Either way, that's a separate choice from the build itself.</p><p><a href="/software-maintenance">What software maintenance covers</a></p></div>
+      <div class="body"><p>A small build runs on accounts you own from the start. Once it's handed off, you can look after it yourself with the documentation and 90 days of bug-fix coverage, or have us keep it updated and fixed for a monthly fee. Either way, that's a separate choice from the build itself.</p><p><a href="/software-maintenance">What software maintenance covers</a></p></div>
     </div>
   </div>
 </section>
@@ -551,7 +551,7 @@ def approach():
       <li><h3>A conversation</h3><div class="body"><p>You tell us what the idea is, who it's for, and what you use today. We tell you honestly whether custom software is the answer. Sometimes an existing app, a setting you haven't found, or a simpler routine solves it, and we'll say so.</p></div></li>
       <li><h3>Discovery, when it's needed</h3><div class="body"><p>Some ideas are clear enough to scope in a conversation. Others, like apps with a lot of rules or several connected services, need the details mapped first. That's a paid, fixed piece of work with its own deliverables:</p><ul><li>The rules, the screens, and the services involved, written down</li><li>Risks, assumptions, and constraints</li><li>A phased plan with realistic options</li></ul></div></li>
       <li><h3>Build in working pieces</h3><div class="body"><p>You see working software early, and decisions get made against something real instead of a mockup. We build around the services you keep and replace only the part that can't do the job.</p></div></li>
-      <li><h3>Handoff and care</h3><div class="body"><p>Every build ends with the software running on accounts you own, documentation, and an agreed plan for what comes next. From there you choose who keeps it current. Under a software maintenance plan, we keep it updated and fixed for a monthly fee as phones, services, and your needs change. If you'd rather take it from there, the handoff comes with 90 days of bug-fix coverage.</p><p><a href="/software-maintenance">What software maintenance covers</a></p></div></li>
+      <li><h3>Handoff and care</h3><div class="body"><p>Every build ends with the software running on accounts you own and documentation someone else could work from. From there you choose who keeps it current. We can keep it updated and fixed for a monthly fee, releasing new versions as iOS and Android change, as the apps it connects to change, and as you think of improvements. If you'd rather take it from there, the handoff comes with 90 days of bug-fix coverage.</p><p><a href="/software-maintenance">What software maintenance covers</a></p></div></li>
     </ol>
   </div>
 </section>
@@ -596,7 +596,7 @@ def software_maintenance():
         "More people start using it than you planned for.",
     ]
     body = f"""{hero("Software changes after it ships, and it should change easily",
-                 "Phones update, services change, and you'll think of things once you're using it. What we build runs on accounts you own, and under a software maintenance plan we keep it updated and fixed for a monthly fee, so changes go through people who already know how it works. It's optional, and a clean handoff is always available instead.",
+                 "New versions of iOS and Android come out, the apps yours connects to change, and you'll think of things once you're using it. What we build runs on accounts you own, and we can keep it updated and fixed for a monthly fee, so changes go through people who already know how it works. It's optional, and a clean handoff is always available instead.",
                  crumb=("/approach", "How we work"))}
 <section class="section section-light">
   <div class="wrap">
@@ -612,8 +612,8 @@ def software_maintenance():
     <div class="band">
       <h2>What software maintenance covers</h2>
       <div class="body">
-        <p>Software maintenance covers the software we built for you. It runs on accounts you own, and we keep it updated and fixed for a monthly fee. When something needs to change, you tell us and we update it, whether that's a new feature, an update for a new phone release, or a connection that needs adjusting. You deal with the same people who built it, so every change starts from someone who already knows how it works and why it was built that way.</p>
-        <p>The plan is agreed with you before handoff, so what's covered is clear before you depend on it. Because the accounts are yours, the software stays where it is if you ever end the plan.</p>
+        <p>Software maintenance covers the code we wrote for you, and not your devices, your accounts, or anyone else's software. It runs on accounts you own, and we keep it updated and fixed for a monthly fee. When something needs to change, you tell us and we release a new version, whether that's a new feature, an update for a new iOS or Android release, or a connection that needs adjusting. You deal with the same people who built it, so every change starts from someone who already knows how it works and why it was built that way.</p>
+        <p>What's included is agreed with you before handoff, so it's clear before you depend on it. Because the accounts are yours, the software stays where it is if you ever stop.</p>
       </div>
     </div>
   </div>
@@ -638,12 +638,12 @@ def software_maintenance():
         "@id": SITE + url + "#service",
         "name": "Software maintenance",
         "serviceType": "Software maintenance",
-        "description": "Optional ongoing updates and fixes for the custom software Hardly Standard builds, which runs on accounts the client owns, keeping it current as phones, connected services, and needs change.",
+        "description": "Optional ongoing updates and fixes for the custom software Hardly Standard builds, which runs on accounts the client owns, keeping it current as iOS, Android, and the apps it connects to change.",
         "url": SITE + url,
         "provider": {"@id": ORG_ID},
     }
     return page(url, "Software Maintenance After Launch | Hardly Standard",
-                "Optional software maintenance for the apps and tools we build. They run on accounts you own, and we keep them updated and fixed as phones, connected services, and your needs change.",
+                "Optional software maintenance for the apps and tools we build. They run on accounts you own, and we keep them updated and fixed as iOS, Android, and the apps they connect to change.",
                 body, full_title=True, jsonld=[service, breadcrumbs(("/approach", "How we work"), (url, "Software maintenance"))])
 
 
@@ -831,7 +831,7 @@ def llms_txt():
     out += [line(d["name"], demo_url(d), d["summary"]) for d in DEMOS]
     out += ["", "## How we work", "",
             line("How we work", f"{SITE}/approach", "Projects start with a conversation, discovery is a paid, fixed piece of work when the details need mapping, builds arrive in working pieces, and every handoff includes documentation and an owner"),
-            line("Software maintenance", f"{SITE}/software-maintenance", "Optional updates and fixes for the software we built, which runs on accounts you own, keeping it current as phones, connected services, and needs change, or a clean handoff with 90 days of bug-fix coverage")]
+            line("Software maintenance", f"{SITE}/software-maintenance", "Optional updates and fixes for the software we built, which runs on accounts you own, keeping it current as iOS, Android, and the apps it connects to change, or a clean handoff with 90 days of bug-fix coverage")]
     out += ["", "## Apps", ""]
     out += [line(p["name"], f"{SITE}/apps/{p['slug']}", p["llms"]) for p in PRODUCTS]
     out += ["", "## Contact", "",
