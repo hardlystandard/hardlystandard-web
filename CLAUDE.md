@@ -21,7 +21,7 @@ This repo replaces `hardlystandard/hardlystandard-site` (the earlier quote-to-or
 - Tests: `node test/worker.test.mjs` (23, all must pass).
 
 ## Pages
-`/`, `/build`, `/apps`, `/apps/endpaper`, `/apps/awayfold`, `/apps/summers-end`, `/small-builds`, `/approach`, `/software-maintenance`, `/start`, `/accessibility`, `/privacy` (plus `/sent`, 404). Summer's End is an unreleased game; its page is written from the game repo's own docs (`~/Documents/Summer's End/game`: README, STATUS, DECISIONS), so check facts there, keep the status "in development" until it ships, and don't give away the story. Its screenshots come from that repo's `tests/evidence`. App Store links go in a product's `app_store` field. A product can set `os`, `image_size`, and `card` (the 4:3 image for `/apps` and the home tile).
+`/`, `/build`, `/apps`, `/apps/endpaper`, `/apps/awayfold`, `/apps/summers-end`, `/small-builds`, `/approach`, `/after-launch`, `/start`, `/accessibility`, `/privacy` (plus `/sent`, 404). Summer's End is an unreleased game; its page is written from the game repo's own docs (`~/Documents/Summer's End/game`: README, STATUS, DECISIONS), so check facts there, keep the status "in development" until it ships, and don't give away the story. Its screenshots come from that repo's `tests/evidence`. App Store links go in a product's `app_store` field. A product can set `os`, `image_size`, and `card` (the 4:3 image for `/apps` and the home tile).
 
 ## Deploys
 - Worker `hardlystandard-web` (`wrangler.jsonc`). Cloudflare Workers Builds deploys it on every push to `main` (build `python3 src/build.py`, deploy `npx wrangler deploy`).
@@ -31,7 +31,7 @@ This repo replaces `hardlystandard/hardlystandard-site` (the earlier quote-to-or
 - Cloud sessions can't run `wrangler deploy` (the proxy overwrites the assets-upload JWT). Push to `main` and check builds with the Cloudflare connector.
 
 ## Built in (don't redo)
-- JSON-LD: Organization everywhere, WebSite (home), Service (/build, /software-maintenance), WebApplication per demo, SoftwareApplication per app, BreadcrumbList. No reviews, ratings, prices, or address.
+- JSON-LD: Organization everywhere, WebSite (home), Service (/build), WebApplication per demo, SoftwareApplication per app, BreadcrumbList. No reviews, ratings, prices, or address.
 - Every client-side demo has a server-rendered "About this demo" block (80 to 150 words, in `DEMOS`).
 - robots.txt allows search and AI crawlers. Cloudflare Web Analytics beacon is in the page template (`ANALYTICS`), cookieless; the CSP allows it.
 - Footer: "© 2026 Hardly Standard LLC · Privacy". `/privacy` describes the real inquiry flow; update it in the same commit if the form, providers, logging, or scripts change.
@@ -46,5 +46,5 @@ Custom software, full stop. Apps for the phone and the web, tools that follow yo
 - No GPT-isms: no staccato fragment strings or punchline two-beats, no "X. Sorted.", no tidy three-beat taglines. A single label-style fragment is fine without a trailing period.
 - "no one", never "nobody".
 - Don't mention browser automation.
-- The ongoing offer is "software maintenance", and the page keeps that name. Never write "service agreement", "service contract", "managed services", or "IT support".
-- Never say we host or run a client's software. It runs on accounts the client owns, and software maintenance means we keep the code we wrote updated and fixed for a monthly fee (no amounts). Describe it as new versions of that software (for new iOS and Android releases, changes in the apps it connects to, bug fixes, improvements), never as looking after phones, devices, accounts, or services, and don't package it as a named plan in page copy. The handoff alternative is the client looking after it themselves, with 90 days of bug-fix coverage.
+- The ongoing offer has no product name. The page is `/after-launch` ("After launch"), and the offer is described as "updates and fixes". Never write "software maintenance", "maintenance plan", "service agreement", "service contract", "managed services", or "IT support". `/software-maintenance` redirects to `/after-launch` through `public/_redirects`.
+- Never say we host or run a client's software. It runs on accounts the client owns, and after launch we can keep the code we wrote updated and fixed for a monthly fee (no amounts). Describe it as new versions of that software (for new iOS and Android releases, changes in the apps it connects to, bug fixes, improvements), never as looking after phones, devices, accounts, or services, and don't package it as a named plan in page copy. The handoff alternative is the client looking after it themselves, with 90 days of bug-fix coverage.

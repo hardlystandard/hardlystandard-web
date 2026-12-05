@@ -202,7 +202,7 @@ SYMPTOMS = [
     ("Three apps almost do what you want, and none of them does all of it.", "/build#apps", "Apps for your phone and the web"),
     ("Someone copies the same information from one app into another every week.", "/build#connections", "Connections between the services you use"),
     ("People keep choosing options that can't work together.", "/build#tools", "Tools that follow your rules"),
-    ("Something you built a few years ago stopped working after an update.", "/software-maintenance", "Software maintenance"),
+    ("Something you built a few years ago stopped working after an update.", "/after-launch", "Updates and fixes after launch"),
 ]
 
 
@@ -221,7 +221,7 @@ def sizes():
   <div class="size">
     <h3>Larger build</h3>
     <p>A full app for the web or your phone, delivered in working pieces</p>
-    <ul><li>Working software early and often</li><li>Built around the services you keep</li><li>Set up on accounts you own, with software maintenance agreed up front</li></ul>
+    <ul><li>Working software early and often</li><li>Built around the services you keep</li><li>Set up on accounts you own, with what happens after launch agreed up front</li></ul>
   </div>
 </div>"""
 
@@ -304,7 +304,7 @@ def story_panels():
 <div class="prow"><span>Phone update tested</span><span>Passed</span></div>
 <div class="prow"><span>Leaderboard</span><span>Added</span></div>
 <div style="margin-top:.8rem"><span class="badge-ok">Up to date</span></div>
-</div><p class="panel-note">Software maintenance, or a clean handoff if you'd rather take it from there</p></div>"""
+</div><p class="panel-note">Updates and fixes from us, or a clean handoff if you'd rather take it from there</p></div>"""
     return p1 + p2 + p3 + p4 + p5 + p6
 
 
@@ -426,7 +426,7 @@ def home():
     <div class="body">
       <p>Most software asks you to work the way it was designed. We start from how you already do the thing, including the exceptions, and build software that fits it, whether that's an app for your phone, a tool with rules of its own, or a connection between services you already use.</p>
       <p>Every project starts with a conversation and is sized to the idea, and we don't publish prices because scope drives cost. What we build runs on accounts you own. Once it ships, we can keep it updated and fixed for a monthly fee, or hand it off with everything you need to look after it yourself.</p>
-      <p><a href="/approach">How we work, including the technical details</a><br><a href="/software-maintenance">Software maintenance</a></p>
+      <p><a href="/approach">How we work, including the technical details</a><br><a href="/after-launch">What happens after launch</a></p>
     </div>
   </div>
 </section>
@@ -532,7 +532,7 @@ def small_builds():
     </div>
     <div class="band">
       <h2>After it ships</h2>
-      <div class="body"><p>A small build runs on accounts you own from the start. Once it's handed off, you can look after it yourself with the documentation and 90 days of bug-fix coverage, or have us keep it updated and fixed for a monthly fee. Either way, that's a separate choice from the build itself.</p><p><a href="/software-maintenance">What software maintenance covers</a></p></div>
+      <div class="body"><p>A small build runs on accounts you own from the start. Once it's handed off, you can look after it yourself with the documentation and 90 days of bug-fix coverage, or have us keep it updated and fixed for a monthly fee. Either way, that's a separate choice from the build itself.</p><p><a href="/after-launch">What happens after launch</a></p></div>
     </div>
   </div>
 </section>
@@ -551,7 +551,7 @@ def approach():
       <li><h3>A conversation</h3><div class="body"><p>You tell us what the idea is, who it's for, and what you use today. We tell you honestly whether custom software is the answer. Sometimes an existing app, a setting you haven't found, or a simpler routine solves it, and we'll say so.</p></div></li>
       <li><h3>Discovery, when it's needed</h3><div class="body"><p>Some ideas are clear enough to scope in a conversation. Others, like apps with a lot of rules or several connected services, need the details mapped first. That's a paid, fixed piece of work with its own deliverables:</p><ul><li>The rules, the screens, and the services involved, written down</li><li>Risks, assumptions, and constraints</li><li>A phased plan with realistic options</li></ul></div></li>
       <li><h3>Build in working pieces</h3><div class="body"><p>You see working software early, and decisions get made against something real instead of a mockup. We build around the services you keep and replace only the part that can't do the job.</p></div></li>
-      <li><h3>Handoff and care</h3><div class="body"><p>Every build ends with the software running on accounts you own and documentation someone else could work from. From there you choose who keeps it current. We can keep it updated and fixed for a monthly fee, releasing new versions as iOS and Android change, as the apps it connects to change, and as you think of improvements. If you'd rather take it from there, the handoff comes with 90 days of bug-fix coverage.</p><p><a href="/software-maintenance">What software maintenance covers</a></p></div></li>
+      <li><h3>Handoff and care</h3><div class="body"><p>Every build ends with the software running on accounts you own and documentation someone else could work from. From there you choose who keeps it current. We can keep it updated and fixed for a monthly fee, releasing new versions as iOS and Android change, as the apps it connects to change, and as you think of improvements. If you'd rather take it from there, the handoff comes with 90 days of bug-fix coverage.</p><p><a href="/after-launch">What happens after launch</a></p></div></li>
     </ol>
   </div>
 </section>
@@ -577,7 +577,7 @@ def approach():
       <section><h3>Rules and records</h3><p>Rules live in code or in a simple settings screen, depending on how often they change. Anything consequential the software does is recorded with who did it, when, and why.</p></section>
       <section><h3>Sign-in and permissions</h3><p>People sign in with an email code, a passkey, or an account they already have, and permissions follow who should see and change what rather than all or nothing.</p></section>
       <section><h3>Security</h3><p>Access is least-privilege, secrets stay out of the code, connections are encrypted, and anything that touches money or personal data leaves an audit trail.</p></section>
-      <section><h3>Where it runs</h3><p>The software runs on accounts you own, such as your cloud hosting, your domain, and your app store listing. We set those up with you and deploy to them, and the documentation and deployment scripts are yours whether or not we keep maintaining it.</p></section>
+      <section><h3>Where it runs</h3><p>The software runs on accounts you own, such as your cloud hosting, your domain, and your app store listing. We set those up with you and deploy to them, and the documentation and deployment scripts are yours whether or not we keep working on it.</p></section>
       <section><h3>Stack</h3><p>Usually TypeScript or Python on PostgreSQL, deployed to mainstream cloud platforms, and chosen for the problem and for whoever maintains it next.</p></section>
     </div>
   </div>
@@ -588,7 +588,7 @@ def approach():
                 body, current="/approach")
 
 
-def software_maintenance():
+def after_launch():
     changes = [
         "Your phone's operating system updates, and the app needs to keep up.",
         "A service the software connects to changes how it works.",
@@ -610,9 +610,9 @@ def software_maintenance():
 <section class="section section-white">
   <div class="wrap">
     <div class="band">
-      <h2>What software maintenance covers</h2>
+      <h2>What we do after launch</h2>
       <div class="body">
-        <p>Software maintenance covers the code we wrote for you, and not your devices, your accounts, or anyone else's software. It runs on accounts you own, and we keep it updated and fixed for a monthly fee. When something needs to change, you tell us and we release a new version, whether that's a new feature, an update for a new iOS or Android release, or a connection that needs adjusting. You deal with the same people who built it, so every change starts from someone who already knows how it works and why it was built that way.</p>
+        <p>After launch, our work covers the code we wrote for you, and not your devices, your accounts, or anyone else's software. It runs on accounts you own, and we keep it updated and fixed for a monthly fee. When something needs to change, you tell us and we release a new version, whether that's a new feature, an update for a new iOS or Android release, or a connection that needs adjusting. You deal with the same people who built it, so every change starts from someone who already knows how it works and why it was built that way.</p>
         <p>What's included is agreed with you before handoff, so it's clear before you depend on it. Because the accounts are yours, the software stays where it is if you ever stop.</p>
       </div>
     </div>
@@ -626,25 +626,16 @@ def software_maintenance():
     </div>
     <div class="band">
       <h2>How it fits with a small build</h2>
-      <div class="body"><p>Software maintenance isn't a follow-on project, and a small build doesn't come with one attached. It's a choice you make at handoff about who keeps the software current, and it covers changes to what was built rather than quietly growing it. If a change turns into new work, we'll say so before it starts, the same way we do during a build.</p>
+      <div class="body"><p>Ongoing updates aren't a follow-on project, and a small build doesn't come with them attached. They're a choice you make at handoff about who keeps the software current, and they cover changes to what was built rather than quietly growing it. If a change turns into new work, we'll say so before it starts, the same way we do during a build.</p>
         <p><a href="/small-builds">Small builds</a></p></div>
     </div>
   </div>
 </section>
-{closing("Thinking about what happens after launch?", "Tell us what you're building, or what you already have, and we'll talk through whether software maintenance makes sense for it.")}"""
-    url = "/software-maintenance"
-    service = {
-        "@type": "Service",
-        "@id": SITE + url + "#service",
-        "name": "Software maintenance",
-        "serviceType": "Software maintenance",
-        "description": "Optional ongoing updates and fixes for the custom software Hardly Standard builds, which runs on accounts the client owns, keeping it current as iOS, Android, and the apps it connects to change.",
-        "url": SITE + url,
-        "provider": {"@id": ORG_ID},
-    }
-    return page(url, "Software Maintenance After Launch | Hardly Standard",
-                "Optional software maintenance for the apps and tools we build. They run on accounts you own, and we keep them updated and fixed as iOS, Android, and the apps they connect to change.",
-                body, full_title=True, jsonld=[service, breadcrumbs(("/approach", "How we work"), (url, "Software maintenance"))])
+{closing("Thinking about what happens after launch?", "Tell us what you're building, or what you already have, and we'll talk through who should keep it current.")}"""
+    url = "/after-launch"
+    return page(url, "After Launch: Updates and Fixes | Hardly Standard",
+                "What happens after launch for the apps and tools we build. They run on accounts you own, and we can keep them updated and fixed as iOS, Android, and the apps they connect to change.",
+                body, full_title=True, jsonld=[breadcrumbs(("/approach", "How we work"), (url, "After launch"))])
 
 
 def apps_page():
@@ -831,7 +822,7 @@ def llms_txt():
     out += [line(d["name"], demo_url(d), d["summary"]) for d in DEMOS]
     out += ["", "## How we work", "",
             line("How we work", f"{SITE}/approach", "Projects start with a conversation, discovery is a paid, fixed piece of work when the details need mapping, builds arrive in working pieces, and every handoff includes documentation and an owner"),
-            line("Software maintenance", f"{SITE}/software-maintenance", "Optional updates and fixes for the software we built, which runs on accounts you own, keeping it current as iOS, Android, and the apps it connects to change, or a clean handoff with 90 days of bug-fix coverage")]
+            line("After launch", f"{SITE}/after-launch", "Optional updates and fixes for the software we built, which runs on accounts you own, keeping it current as iOS, Android, and the apps it connects to change, or a clean handoff with 90 days of bug-fix coverage")]
     out += ["", "## Apps", ""]
     out += [line(p["name"], f"{SITE}/apps/{p['slug']}", p["llms"]) for p in PRODUCTS]
     out += ["", "## Contact", "",
@@ -859,7 +850,7 @@ def main():
              ("/apps", "apps.html", apps_page)]
     pages += [(f"/apps/{p['slug']}", f"apps/{p['slug']}.html", lambda p=p: product_page(p)) for p in PRODUCTS]
     pages += [("/small-builds", "small-builds.html", small_builds), ("/approach", "approach.html", approach),
-              ("/software-maintenance", "software-maintenance.html", software_maintenance),
+              ("/after-launch", "after-launch.html", after_launch),
               ("/start", "start.html", start), ("/accessibility", "accessibility.html", accessibility),
               ("/privacy", "privacy.html", privacy)]
     for _, rel, build in pages:
