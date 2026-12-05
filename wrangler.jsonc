@@ -1,0 +1,25 @@
+// hardlystandard-web Worker. Cloudflare Workers Builds deploys this on every push to main
+// (build: python3 src/build.py, deploy: npx wrangler deploy).
+// Serves on workers.dev until hardlystandard.com is moved over to it. Inquiries relay to the
+// hardlystandard-site Worker (which holds the Resend secret) through the INQUIRY_RELAY binding.
+{
+  "name": "hardlystandard-web",
+  "account_id": "022f5639a94487507c86015e029149ba",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-11-26",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "services": [
+    { "binding": "INQUIRY_RELAY", "service": "hardlystandard-site" }
+  ],
+  "vars": {
+    "INQUIRY_EMAIL_FROM": "Hardly Standard <hello@hardlystandard.com>"
+  },
+  "observability": { "enabled": true }
+}

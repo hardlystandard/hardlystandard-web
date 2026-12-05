@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.wrangler/
+.bundle-*.tgz
+__pycache__/
+.dev.vars*
+.DS_Store
