@@ -21,7 +21,7 @@ This repo replaces `hardlystandard/hardlystandard-site` (the earlier quote-to-or
 - Tests: `node test/worker.test.mjs` (23, all must pass).
 
 ## Pages
-`/`, `/build`, `/apps`, `/apps/endpaper`, `/apps/awayfold`, `/small-builds`, `/approach`, `/software-maintenance`, `/start`, `/accessibility`, `/privacy` (plus `/sent`, 404). Summer's End gets an `/apps/` page once the owner describes it; never invent its details. App Store links go in a product's `app_store` field.
+`/`, `/build`, `/apps`, `/apps/endpaper`, `/apps/awayfold`, `/apps/summers-end`, `/small-builds`, `/approach`, `/software-maintenance`, `/start`, `/accessibility`, `/privacy` (plus `/sent`, 404). Summer's End is an unreleased game; its page is written from the game repo's own docs (`~/Documents/Summer's End/game`: README, STATUS, DECISIONS), so check facts there, keep the status "in development" until it ships, and don't give away the story. Its screenshots come from that repo's `tests/evidence`. App Store links go in a product's `app_store` field. A product can set `os`, `image_size`, and `card` (the 4:3 image for `/apps` and the home tile).
 
 ## Deploys
 - Worker `hardlystandard-web` (`wrangler.jsonc`). Intended: Cloudflare Workers Builds on push to `main` (build `python3 src/build.py`, deploy `npx wrangler deploy`).

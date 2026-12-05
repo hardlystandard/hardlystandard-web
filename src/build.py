@@ -334,9 +334,9 @@ def work_grid(which="work"):
   <div class="work-cap"><span class="work-kind">Live example</span><h3><a href="/build#{slug}">{e(k['title'])}</a></h3><p>{e(k['short'])}</p></div>
 </article>"""
 
-    def img_tile(href, img, alt, title, text, kind_label, span=False, size=(1440, 1080)):
+    def img_tile(href, img, alt, title, text, kind_label, span=False, size=(1440, 1080), center=False):
         return f"""<article class="work-tile{' span2' if span else ''}">
-  <a class="work-media" href="{href}" aria-label="{e(title)}"><img src="{img}" alt="{e(alt)}" width="{size[0]}" height="{size[1]}" loading="lazy" decoding="async"></a>
+  <a class="work-media{' media-center' if center else ''}" href="{href}" aria-label="{e(title)}"><img src="{img}" alt="{e(alt)}" width="{size[0]}" height="{size[1]}" loading="lazy" decoding="async"></a>
   <div class="work-cap"><span class="work-kind prod">{e(kind_label)}</span><h3><a href="{href}">{e(title)}</a></h3><p>{e(text)}</p></div>
 </article>"""
 
@@ -348,6 +348,8 @@ def work_grid(which="work"):
 </article>""",
             img_tile("/apps/awayfold", "/products/awayfold-plan.webp", "A fictional trip in Awayfold's shared-plan view.",
                      "Awayfold", "A shared trip plan that helps when the trip goes wrong", "Live product"),
+            img_tile("/apps/summers-end", "/products/summers-end-card.webp", "The player and a neighbor outside her cottage on an autumn morning in Summer's End.",
+                     "Summer's End", "A cozy farming and town-life game for the phone, set over one year in a small town", "In development", center=True),
         ]
     else:
         tiles = [viz_tile("tools"), viz_tile("trackers"), viz_tile("connections", span=True)]
@@ -655,7 +657,7 @@ def apps_page():
   <p>{e(p['summary'])}</p>
 </article>""")
             continue
-        img, alt = p["images"][1] if len(p["images"]) > 1 else p["images"][0]
+        img, alt = p.get("card") or (p["images"][1] if len(p["images"]) > 1 else p["images"][0])
         cards.append(f"""<article class="card">
   <a class="shot" href="/apps/{p['slug']}" aria-label="{e(p['name'])}"><img src="/products/{img}" alt="{e(alt)}" width="1440" height="1080" loading="lazy" decoding="async"></a>
   <h2><a href="/apps/{p['slug']}">{e(p['name'])}</a></h2>
@@ -667,7 +669,7 @@ def apps_page():
 </section>
 {closing()}"""
     return page("/apps", "Apps",
-                "Apps Hardly Standard builds and runs: Endpaper, a household reading log with Libby availability, and Awayfold, a shared trip plan that helps when the trip goes wrong.",
+                "Apps Hardly Standard builds and runs: Endpaper, a household reading log, Awayfold, a shared trip plan for when the trip goes wrong, and Summer's End, a cozy life sim for the phone.",
                 body, current="/apps", fx=True, jsonld=[breadcrumbs(("/apps", "Apps"))])
 
 
@@ -675,8 +677,9 @@ def product_page(p):
     if p.get("viz"):
         shots = f'<div class="viz viz-feature" data-viz="{p["viz"]}" role="img" aria-label="Interactive example of {e(p["name"])}"></div><p class="viz-caption">A sample household with invented books and readers</p>' + demo_about("endpaper", ' id="demo"')
     else:
+        w, h = p.get("image_size", (1440, 1080))
         shots = "".join(
-            f'<figure style="margin:0 0 2rem"><div class="shot shot-flat"><img src="/products/{img}" alt="{e(alt)}" width="1440" height="1080" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></div></figure>'
+            f'<figure style="margin:0 0 2rem"><div class="shot shot-flat"><img src="/products/{img}" alt="{e(alt)}" width="{w}" height="{h}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></div></figure>'
             for i, (img, alt) in enumerate(p["images"]))
     notes = "".join(f"<section><h3>{e(t)}</h3><p>{e(d)}</p></section>" for t, d in p["notes"])
     links = ""
@@ -715,7 +718,7 @@ def product_page(p):
         "name": p["name"],
         "description": p["description"],
         "applicationCategory": p["app_category"],
-        "operatingSystem": "Web",
+        "operatingSystem": p.get("os", "Web"),
         "url": p.get("link") or SITE + url,
         "mainEntityOfPage": SITE + url,
         "creator": {"@id": ORG_ID},
@@ -817,7 +820,7 @@ def write(rel, content):
 def llms_txt():
     line = lambda title, url, desc: f"- [{title}]({url}): {desc}"
     out = ["# Hardly Standard", "",
-           "> Hardly Standard LLC builds custom software: apps for the phone and the web, tools that follow your rules, shared trackers, and connections between the services you already use. It also builds and runs its own apps, including Endpaper and Awayfold.",
+           "> Hardly Standard LLC builds custom software: apps for the phone and the web, tools that follow your rules, shared trackers, and connections between the services you already use. It also builds and runs its own apps, including Endpaper, Awayfold, and Summer's End.",
            "",
            "The interactive demos on this site run in the browser with invented data, and each one has a plain-text description on the page that hosts it. Projects start as a conversation, and no prices are published.",
            "", "## What we build", ""]
