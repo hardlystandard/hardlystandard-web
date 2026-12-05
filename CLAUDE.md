@@ -46,5 +46,5 @@ Custom software, full stop. Apps for the phone and the web, tools that follow yo
 - No GPT-isms: no staccato fragment strings or punchline two-beats, no "X. Sorted.", no tidy three-beat taglines. A single label-style fragment is fine without a trailing period.
 - "no one", never "nobody".
 - Don't mention browser automation.
-- The ongoing offer is "software maintenance" (a "software maintenance plan"). Never write "service agreement", "service contract", "managed services", or "IT support".
+- The ongoing offer is "software maintenance", and the page keeps that name. Never write "service agreement", "service contract", "managed services", or "IT support".
 - Never say we host or run a client's software. It runs on accounts the client owns, and software maintenance means we keep the code we wrote updated and fixed for a monthly fee (no amounts). Describe it as new versions of that software (for new iOS and Android releases, changes in the apps it connects to, bug fixes, improvements), never as looking after phones, devices, accounts, or services, and don't package it as a named plan in page copy. The handoff alternative is the client looking after it themselves, with 90 days of bug-fix coverage.
