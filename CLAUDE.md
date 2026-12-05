@@ -10,7 +10,7 @@ This repo replaces `hardlystandard/hardlystandard-site` (the earlier quote-to-or
   - Anything touching `worker/index.js` or the inquiry forms gets a real end-to-end check (tests plus a submit through both the JS and no-JS form locally) before it goes to `main`.
 - Keep replies brief. Don't narrate safety or justify routine actions. Just do it and report the result.
 - Give exact click paths for any dashboard step (Cloudflare, Google, GitHub).
-- GitHub on the owner's machine: never hand them `git clone`/`pull`/`push` commands that need GitHub sign-in. They use passkeys, so terminal password prompts fail. Give GitHub Desktop steps instead (File → Clone Repository; Fetch/Pull/Push buttons), unless they say `gh auth setup-git` is done.
+- GitHub on the owner's Mac: `gh auth setup-git` is done, so terminal `git clone`/`pull`/`push` work without password prompts. If one ever asks for a password, the fix is `gh auth setup-git`, not a password or token. GitHub Desktop is the fallback.
 - Never put instructions inside a permission/credential form's text; say them in a normal reply first.
 
 ## Layout
