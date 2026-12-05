@@ -27,7 +27,7 @@ This repo replaces `hardlystandard/hardlystandard-site` (the earlier quote-to-or
 - Worker `hardlystandard-web` (`wrangler.jsonc`). Cloudflare Workers Builds deploys it on every push to `main` (build `python3 src/build.py`, deploy `npx wrangler deploy`).
 - It has no Resend key; inquiries relay through the `INQUIRY_RELAY` service binding to the `hardlystandard-site` Worker, which sends them. Don't delete that Worker while this relay exists.
 - Serves hardlystandard.com (custom domain in `wrangler.jsonc` `routes`, moved here 2026-12-05) and `hardlystandard-web.hardly-standard-site.workers.dev` as a noindexed preview (the noindex for static pages comes from `public/_headers`, since assets are served without running the Worker).
-- The old repo's `wrangler.jsonc` still lists hardlystandard.com, so a push to `hardlystandard-site` `main` would take the domain back. To roll back on purpose, remove `routes` here and redeploy the old Worker.
+- The old `hardlystandard-site` Worker has no public address now: its `wrangler.jsonc` has no `routes`, and `workers_dev` and `preview_urls` are off. It only serves the inquiry relay. To roll back to the old site, remove `routes` here, restore the `routes` block in the old repo's `wrangler.jsonc`, and push both.
 - Cloud sessions can't run `wrangler deploy` (the proxy overwrites the assets-upload JWT). Push to `main` and check builds with the Cloudflare connector.
 
 ## Built in (don't redo)
