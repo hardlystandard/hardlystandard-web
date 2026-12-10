@@ -18,7 +18,8 @@ This repo replaces `hardlystandard/hardlystandard-site` (the earlier quote-to-or
 - `src/build.py`: templates, pages, JSON-LD, sitemap, llms.txt. `python3 src/build.py` writes `dist/client/` (gitignored).
 - `public/`: site.css, fx.js (demos: endpaper, configurator = keyboard builder, board, pipeline), home.js (hero picker, physics pile, scroll story), fonts, images, `_headers`.
 - `worker/index.js`: redirects for the old site's URLs (`/solutions*`, `/work*`, `/products*`, `/about`, `/demos*`), `POST /api/inquiry`, static assets, and `X-Robots-Tag: noindex` on workers.dev.
-- Tests: `node test/worker.test.mjs` (23, all must pass).
+- Tests: `node test/worker.test.mjs` (33, all must pass).
+- Spam: `spamReason` in `worker/index.js` refuses sales pitches (seller-voice phrases plus the services they sell) and link spam with a visible 422 that gives the inbox address, and logs only the reason. The spam seen so far is typed-style SEO and marketing pitches, which the honeypot can't catch. Add patterns there when a new kind gets through, with a test for it and for a legitimate message that must still pass.
 
 ## Pages
 `/`, `/build`, `/apps`, `/apps/endpaper`, `/apps/awayfold`, `/apps/summers-end`, `/small-builds`, `/approach`, `/after-launch`, `/start`, `/accessibility`, `/privacy` (plus `/sent`, 404). Summer's End is an unreleased game; its page is written from the game repo's own docs (`~/Documents/Summer's End/game`: README, STATUS, DECISIONS), so check facts there, keep the status "in development" until it ships, and don't give away the story. Its screenshots come from that repo's `tests/evidence`. App Store links go in a product's `app_store` field. A product can set `os`, `image_size`, and `card` (the 4:3 image for `/apps` and the home tile).

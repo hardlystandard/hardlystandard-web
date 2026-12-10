@@ -784,8 +784,8 @@ def privacy():
     body = f"""<section class="section section-light">
   <div class="wrap"><div class="privacy">
     <h1>Privacy</h1>
-    <p>Hardly Standard LLC operates hardlystandard.com. When you send an inquiry, we collect what you enter in the form, which is your email address, a project or group name if you give one, and your message, and use it only to reply to you and discuss your project. We don't sell it, share it for marketing, or add you to a mailing list. Inquiries are delivered through Cloudflare, Resend, and Google Workspace and kept only as long as they're useful for that conversation. The site doesn't set cookies, and it counts visits with Cloudflare Web Analytics, which doesn't use cookies or track you across other sites. To have your inquiry deleted, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-    <p class="fine">Last updated: November 28, 2026</p>
+    <p>Hardly Standard LLC operates hardlystandard.com. When you send an inquiry, we collect what you enter in the form, which is your email address, a project or group name if you give one, and your message, and use it only to reply to you and discuss your project. We don't sell it, share it for marketing, or add you to a mailing list. Before an inquiry is delivered, it's checked automatically for sales pitches and link spam, and a message that looks like either is turned away without being kept. Inquiries are delivered through Cloudflare, Resend, and Google Workspace and kept only as long as they're useful for that conversation. The site doesn't set cookies, and it counts visits with Cloudflare Web Analytics, which doesn't use cookies or track you across other sites. To have your inquiry deleted, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <p class="fine">Last updated: December 10, 2026</p>
   </div></div>
 </section>"""
     return page("/privacy", "Privacy", "How Hardly Standard LLC handles what you send through the inquiry form.", body)

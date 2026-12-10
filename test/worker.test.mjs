@@ -1,4 +1,4 @@
-import worker, { handleInquiry } from '../worker/index.js';
+import worker, { handleInquiry, spamReason } from '../worker/index.js';
 const assert = (c, m) => { if (!c) { console.error('FAIL', m); process.exitCode = 1; } else console.log('ok', m); };
 const env = { ASSETS: { fetch: async (r) => new Response('asset:' + new URL(r.url).pathname) } };
 const R = (path, init) => new Request('https://preview.example' + path, init);
@@ -54,3 +54,21 @@ r = await worker.fetch(post('x'.repeat(9000), { 'content-length': '9000' }), env
   const all = lines.join('\n');
   assert(all.includes('123e4567-e89b-12d3-a456-426614174999') && !/private@example\.com|Secret Co|confidential message/.test(all), 'logs carry only the inquiry id');
 }
+// Spam filter
+const SEO = `Hi hardlystandard.com ,\n\nI recently came across your website and wanted to ask if you're looking to improve your online visibility.\n\nWe can help with SEO, Local SEO, Google Ads, Social Media Ads, and AI Search Optimization.\n\nIf interested, May I send you a quote & price list?`;
+assert(spamReason('Ishaan Dev', SEO) === 'pitch', 'seo pitch flagged');
+assert(spamReason('', 'Hello, we offer affordable website design and development. Are you interested? We can send you our portfolio.') === 'pitch', 'web design pitch flagged');
+assert(spamReason('', 'Great deals http://a.example http://b.example and www.c.example') === 'links' && spamReason('', 'see [url=http://a.example]this[/url] now') === 'links', 'link spam flagged');
+for (const [label, org, text] of [
+  ['plain idea', 'Sunday league', 'We run a pickup soccer league with twelve players in one group chat and want an app for the schedule and splitting field costs.'],
+  ['one link', '', 'We track everything in this sheet today: https://docs.example/sheet and it has outgrown itself. Can you turn it into a small app?'],
+  ['mentions marketing topics', 'Corner studio', 'I run a small studio and want a tool that pulls our Google Ads spend and SEO reports into one dashboard for my own use.'],
+  ['asks for help', '', 'Our team keeps a shared tracker in a spreadsheet. Could you help us replace it with something that shows who owns each task?'],
+  ['accessibility report', 'Website accessibility report', 'The menu button on the start page cannot be reached with the keyboard in Safari.'],
+]) assert(spamReason(org, text) === null, 'not flagged: ' + label);
+relayed = null;
+r = await worker.fetch(post({ email: 'x@gmail.com', organization: 'Ishaan Dev', problem: SEO }), { ...env, ...relayEnv });
+j = await r.json();
+assert(r.status === 422 && j.message.includes('hello@hardlystandard.com') && relayed === null, 'pitch refused and not relayed');
+r = await worker.fetch(form('email=x%40gmail.com&organization=&website=&problem=' + encodeURIComponent(SEO)), { ...env, ...relayEnv });
+assert(r.status === 422 && (await r.text()).includes('sales pitch') && relayed === null, 'pitch refused on no-js form');

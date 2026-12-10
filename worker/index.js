@@ -122,6 +122,17 @@ export async function handleInquiry(request, env, fetcher = fetch) {
   }
   if (Object.keys(fields).length) return json({ message: "A few details need another look.", fields }, 400);
 
+  // Sales pitches and link spam get a visible refusal with the inbox address, so a real person
+  // who trips the filter can still reach us. Log the reason only, never the message (see /privacy).
+  const spam = spamReason(organization, problem);
+  if (spam) {
+    console.log(JSON.stringify({ event: "inquiry.filtered", reason: spam }));
+    return json(
+      { message: `This form is for project inquiries, and this message looks like a sales pitch or link spam. If we've got that wrong, email it to ${INBOX} instead.` },
+      422,
+    );
+  }
+
   const inquiry = {
     id: typeof body.requestId === "string" && /^[0-9a-f-]{36}$/i.test(body.requestId) ? body.requestId : crypto.randomUUID(),
     receivedAt: new Date().toISOString(),
@@ -181,6 +192,49 @@ export async function handleInquiry(request, env, fetcher = fetch) {
     console.error(JSON.stringify({ event: "inquiry.delivery_failed", id: inquiry.id, reason: err instanceof Error ? err.message : "unknown" }));
     return json({ message: "We couldn’t send this just now, but your text is still here, so try again or email us below." }, 502);
   }
+}
+
+// Phrases in a seller's voice, and the services unsolicited pitches usually sell. A message
+// needs both kinds to be refused, so someone describing their own project isn't caught by
+// mentioning one of these topics.
+const PITCH = [
+  /\bwe (?:can |could |will |also )?(?:help|offer|provide|speciali[sz]e|deliver)\b/,
+  /\bour (?:services?|expertise|packages?|portfolio|price list|pricing|rates)\b/,
+  /\bprice list\b/,
+  /\b(?:may|can|could|shall) (?:i|we) (?:send|share)\b/,
+  /\bsend (?:you )?(?:a |an |our |my |the )?(?:quote|proposal|portfolio|samples?|audit|report)\b/,
+  /\bfree (?:audit|consultation|quote|trial|samples?|mock-?up|demo)\b/,
+  /\b(?:are you|if you(?: are|'re|’re)?|if) (?:interested|looking)\b/,
+  /\blooking to (?:improve|increase|boost|grow|redesign)\b/,
+  /\b(?:boost|improve|increase|grow) your\b/,
+  /\baffordable\b|\bcost[- ]effective\b/,
+];
+const PITCH_TOPICS = [
+  /\bseo\b|search engine optimi[sz]ation/,
+  /\b(?:google|meta|facebook|instagram|social media|ppc) ads?\b|\bppc\b/,
+  /\b(?:digital|online|social media|email|content) marketing\b/,
+  /\bonline (?:visibility|presence)\b/,
+  /\bback-?links?\b|\blink[- ]building\b|\bguest posts?\b/,
+  /\b(?:google )?rankings?\b|first page of google|\bgoogle maps\b/,
+  /\blead generation\b|\b(?:more|qualified|quality) leads\b/,
+  /\b(?:web|website|web site) (?:design|redesign|development)\b/,
+  /\b(?:website|organic) traffic\b|\btraffic to your\b/,
+  /\bai search optimi[sz]ation\b|\b(?:aeo|geo)\b/,
+  /\b(?:logo|graphic) design\b|\bexplainer videos?\b|\bvideo (?:editing|animation)\b/,
+  /\bvirtual assistants?\b|\bdata entry\b|\boutsourc(?:e|ing)\b|\bwhite[- ]label\b/,
+  /\b(?:content|article|blog) writing\b|\bcopywriting\b/,
+];
+const count = (patterns, text) => patterns.reduce((n, re) => n + (re.test(text) ? 1 : 0), 0);
+
+export function spamReason(organization, problem) {
+  const text = `${organization}\n${problem}`.toLowerCase();
+  if (/\[url=|<a\s+href/.test(text) || (text.match(/https?:\/\/|\bwww\./g) || []).length >= 3) return "links";
+  const pitch = count(PITCH, text);
+  const topics = count(PITCH_TOPICS, text);
+  // A greeting addressed to the domain name is a mail-merge tell.
+  const merged = /\b(?:hi|hello|hey|dear)\b[\s,]*(?:team[\s,]*)?(?:at )?hardlystandard(?:\.com)?\b/.test(text);
+  if ((pitch >= 1 && topics >= 2) || (pitch >= 2 && topics >= 1) || (merged && pitch + topics >= 2)) return "pitch";
+  return null;
 }
 
 async function relay(service, inquiry, legacySell) {
