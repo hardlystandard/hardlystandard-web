@@ -1,7 +1,9 @@
-// hardlystandard-web Worker: serves hardlystandard.com. Cloudflare Workers Builds deploys this
-// on every push to main (build: python3 src/build.py, deploy: npx wrangler deploy).
-// Inquiries relay to the hardlystandard-site Worker (which holds the Resend secret) through
-// the INQUIRY_RELAY binding. The workers.dev address stays on as a noindexed preview.
+// hardlystandard-web Worker: the interim site. It served hardlystandard.com from 2026-12-05 to
+// 2026-12-11; the domain is back on the hardlystandard-site Worker, so there is no custom domain
+// here, and adding one back would take the domain away from the live site.
+// This Worker stays on its workers.dev address as a noindexed preview. Cloudflare Workers Builds
+// still deploys it on every push to main (build: python3 src/build.py, deploy: npx wrangler deploy).
+// Inquiries relay to the hardlystandard-site Worker through the INQUIRY_RELAY binding.
 {
   "name": "hardlystandard-web",
   "account_id": "022f5639a94487507c86015e029149ba",
@@ -21,8 +23,5 @@
   "vars": {
     "INQUIRY_EMAIL_FROM": "Hardly Standard <hello@hardlystandard.com>"
   },
-  "observability": { "enabled": true },
-  "routes": [
-    { "pattern": "hardlystandard.com", "zone_id": "114d97346850345d4fa832bb31027037", "custom_domain": true }
-  ]
+  "observability": { "enabled": true }
 }

@@ -4,8 +4,28 @@
     {
       "name": "site",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "wrangler", "dev", "--port", "8791"],
+      "runtimeArgs": [
+        "--yes",
+        "wrangler",
+        "dev",
+        "--port",
+        "8791"
+      ],
       "port": 8791
+    },
+    {
+      "name": "old-site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes",
+        "wrangler",
+        "dev",
+        "--port",
+        "8792",
+        "--config",
+        "/Users/jonathanappleton/sites/hardlystandard/hardlystandard-site/wrangler.jsonc"
+      ],
+      "port": 8792
     }
   ]
 }
